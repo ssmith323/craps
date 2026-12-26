@@ -1,8 +1,8 @@
 import { FC } from 'react'
 
-import { BackjackPreview } from './BlackjackPreview'
-import { CrapsPreview } from './CrapsPreview'
-import { RoulettePreview } from './RoulettePreview'
+import { BackjackPreview } from '../../blackjack/BlackjackPreview'
+import { CrapsPreview } from '../../craps/CrapsPreview'
+import { RoulettePreview } from '../../roulette/RoulettePreview'
 
 type TablePreviewProps = {
   game: 'blackjack' | 'craps' | 'roulette'
