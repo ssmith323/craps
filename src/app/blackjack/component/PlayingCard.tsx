@@ -1,3 +1,4 @@
+import { CASINO_NAME } from '../../constants'
 import { Card, Suit, SuitIcon } from './card'
 
 const rankLabel: Record<Card['value'], string> = {
@@ -63,7 +64,7 @@ export const CardBack = () => (
   >
     <div className="flex h-full items-center justify-center rounded border border-blue-300 bg-[linear-gradient(45deg,rgba(255,255,255,.18)_25%,transparent_25%,transparent_75%,rgba(255,255,255,.18)_75%),linear-gradient(45deg,rgba(255,255,255,.18)_25%,transparent_25%,transparent_75%,rgba(255,255,255,.18)_75%)] bg-[length:14px_14px] bg-[position:0_0,7px_7px]">
       <span className="rounded-full border border-blue-200 bg-blue-700 px-2 py-1 text-xs font-bold text-white">
-        REDLINE
+        {CASINO_NAME.toUpperCase()}
       </span>
     </div>
   </div>
