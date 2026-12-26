@@ -7,7 +7,9 @@ export const TableSwitcher = () => {
   const router = useRouter()
   const currentTable = pathname?.startsWith('/blackjack')
     ? '/blackjack'
-    : '/craps'
+    : pathname?.startsWith('/roulette')
+      ? '/roulette'
+      : '/craps'
 
   return (
     <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -20,7 +22,10 @@ export const TableSwitcher = () => {
       >
         <option value="/blackjack">Black Jack</option>
         <option value="/craps">Craps</option>
+        <option value="/roulette">Roulette</option>
       </select>
     </label>
   )
 }
+
+export default TableSwitcher
