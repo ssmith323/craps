@@ -1,1 +1,1 @@
-export const CASINO_NAME = 'Redline'
+export const CASINO_NAME = 'The Red Scuba'
