@@ -3,17 +3,17 @@ import { FC, PropsWithChildren, useState } from 'react'
 import { useToast } from '@/app/common/ToastContext'
 import { useUserContext } from '@/app/craps/context/UserContext'
 
-import { Card, CardNumberValue } from '../component/card'
+import { Card, Rank, RANK_INFO } from '../component/card'
 import Deck from '../component/deck'
 import { BLACKJACK_GAME_STATE } from '../types'
 import { BlackjackContext } from './BlackjackContext'
 
 const handScore = (hand: Card[]): number => {
   let score = hand.reduce(
-    (total, card) => total + CardNumberValue[card.value]!,
+    (total, card) => total + RANK_INFO[card.rank].value,
     0,
   )
-  let aces = hand.filter((card) => card.value === 'Ace').length
+  let aces = hand.filter((card) => card.rank === Rank.Ace).length
 
   while (score > 21 && aces > 0) {
     score -= 10
@@ -47,8 +47,8 @@ export const BlackjacProvider: FC<PropsWithChildren> = ({ children }) => {
     gameState === 'player-playing' &&
     playerHands.length === 1 &&
     playerHands[0]?.length === 2 &&
-    CardNumberValue[playerHands[0][0].value] ===
-      CardNumberValue[playerHands[0][1].value]
+    RANK_INFO[playerHands[0][0].rank].value ===
+      RANK_INFO[playerHands[0][1].rank].value
   const canDoubleDown =
     gameState === 'player-playing' &&
     !splitRound &&

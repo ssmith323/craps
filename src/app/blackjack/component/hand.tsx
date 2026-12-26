@@ -17,10 +17,10 @@ export const Hand = ({ cards, isDealer, gameState }: HandProps) => {
     <div className="flex gap-2" aria-label={isDealer ? 'Dealer hand' : 'Player hand'}>
       {cards.map((card) =>
         hideFirstCard && card === cards[0] ? (
-          <CardBack key={`${card.suit}-${card.value}`} />
+          <CardBack key={`${card.suit}-${card.rank}`} />
         ) : (
           <PlayingCard
-            key={`${card.suit}-${card.value}`}
+            key={`${card.suit}-${card.rank}`}
             card={card}
           />
         ),

@@ -22,11 +22,12 @@ test('blackjack shows deal and requires a bet before dealing', async ({
 test('placing a blackjack bet enables hit and stand', async ({ page }) => {
   await startBlackjack(page)
 
-  const chip = page.getByRole('button', { name: '1', exact: true }).first()
+  const chip = page.getByRole('button', { name: /1 chip/i }).first()
   const betArea = page.locator('div.relative.border.border-white.h-4.w-full')
   await chip.dragTo(betArea)
 
-  await expect(page.getByRole('button', { name: '1', exact: true })).toHaveCount(2)
+  await expect(page.getByRole('button', { name: /1 chip/i })).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Bet 1' })).toBeVisible()
   await expect(page.getByText('$1,249')).toBeVisible()
   await page.waitForTimeout(500)
   await page.getByRole('button', { name: 'Deal' }).click()
@@ -43,7 +44,7 @@ test('splitting a matching pair creates two playable hands', async ({ page }) =>
   await page.getByRole('button', { name: 'Go to Blackjack Table' }).click()
   await expect(page).toHaveURL(/\/blackjack/)
 
-  const chip = page.getByRole('button', { name: '1', exact: true }).first()
+  const chip = page.getByRole('button', { name: /1 chip/i }).first()
   const betArea = page.locator('div.relative.border.border-white.h-4.w-full')
   await chip.dragTo(betArea)
   await page.waitForTimeout(500)
@@ -55,7 +56,7 @@ test('splitting a matching pair creates two playable hands', async ({ page }) =>
   await expect(page.getByText('$1,248')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Hit' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Stand' })).toBeVisible()
-  await expect(page.getByText('Player score')).toHaveCount(2)
+  await expect(page.getByLabel(/Player score/)).toHaveCount(2)
 })
 
 test('double down doubles the wager and deals exactly one card', async ({
@@ -69,7 +70,7 @@ test('double down doubles the wager and deals exactly one card', async ({
   await page.getByRole('button', { name: 'Go to Blackjack Table' }).click()
   await expect(page).toHaveURL(/\/blackjack/)
 
-  const chip = page.getByRole('button', { name: '1', exact: true }).first()
+  const chip = page.getByRole('button', { name: /1 chip/i }).first()
   const betArea = page.locator('div.relative.border.border-white.h-4.w-full')
   await chip.dragTo(betArea)
   await page.waitForTimeout(500)

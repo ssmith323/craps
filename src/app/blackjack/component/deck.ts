@@ -1,4 +1,4 @@
-import { Card, CardNumber,Suit } from './card'
+import { Card, Rank, Suit } from './card'
 
 class Deck {
   cards: Card[]
@@ -9,12 +9,12 @@ class Deck {
 
   createDeck(): Card[] {
     const suits = Object.values(Suit)
-    const values = Object.values(CardNumber)
+    const ranks = Object.values(Rank)
     const deck = []
 
     for (const suit of suits) {
-      for (const value of values) {
-        deck.push({ suit, value })
+      for (const rank of ranks) {
+        deck.push({ suit, rank })
       }
     }
     return deck

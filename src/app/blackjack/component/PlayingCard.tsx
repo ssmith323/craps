@@ -1,30 +1,15 @@
 import { CASINO_NAME } from '../../constants'
-import { Card, Suit, SuitIcon } from './card'
-
-const rankLabel: Record<Card['value'], string> = {
-  Two: '2',
-  Three: '3',
-  Four: '4',
-  Five: '5',
-  Six: '6',
-  Seven: '7',
-  Eight: '8',
-  Nine: '9',
-  Ten: '10',
-  Jack: 'J',
-  Queen: 'Q',
-  King: 'K',
-  Ace: 'A',
-}
+import { Card, RANK_INFO, Suit, SuitIcon } from './card'
 
 export const PlayingCard = ({ card }: { card: Card }) => {
   const isRed =
     card.suit === Suit.Diamonds || card.suit === Suit.Hearts
+  const rank = RANK_INFO[card.rank]
 
   return (
     <div
       data-testid="playing-card"
-      aria-label={`${card.value} of ${card.suit}`}
+      aria-label={`${card.rank} of ${card.suit}`}
       className="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg border-2 border-zinc-200 bg-white shadow-[0_8px_18px_rgba(0,0,0,.35)]"
     >
       <div
@@ -32,7 +17,7 @@ export const PlayingCard = ({ card }: { card: Card }) => {
           isRed ? 'text-red-600' : 'text-zinc-950'
         }`}
       >
-        <span className="text-lg font-bold">{rankLabel[card.value]}</span>
+        <span className="text-lg font-bold">{rank.label}</span>
         <span className="text-sm">{SuitIcon[card.suit]}</span>
       </div>
       <div
@@ -49,7 +34,7 @@ export const PlayingCard = ({ card }: { card: Card }) => {
         }`}
         aria-hidden="true"
       >
-        <span className="text-lg font-bold">{rankLabel[card.value]}</span>
+        <span className="text-lg font-bold">{rank.label}</span>
         <span className="text-sm">{SuitIcon[card.suit]}</span>
       </div>
     </div>
