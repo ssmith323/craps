@@ -3,7 +3,7 @@ import { expect, Page, test } from '@playwright/test'
 const startBlackjack = async (page: Page, startingMoney = 1250) => {
   await page.goto('/')
   await page.getByLabel('Starting Money').fill(String(startingMoney))
-  await page.getByRole('button', { name: 'Go to Blackjack Table' }).click()
+  await page.getByRole('button', { name: 'Play Black Jack' }).click()
 }
 
 test('blackjack shows deal and requires a bet before dealing', async ({
@@ -17,6 +17,14 @@ test('blackjack shows deal and requires a bet before dealing', async ({
 
   await page.getByRole('button', { name: 'Deal' }).click()
   await expect(page.getByText('Place a bet before dealing')).toBeVisible()
+})
+
+test('action bar can switch from blackjack to craps', async ({ page }) => {
+  await startBlackjack(page)
+
+  await page.getByLabel('Switch table').selectOption('/craps')
+  await expect(page).toHaveURL(/\/craps/)
+  await expect(page.getByRole('button', { name: 'Roll dice' })).toBeVisible()
 })
 
 test('placing a blackjack bet enables hit and stand', async ({ page }) => {
@@ -41,7 +49,7 @@ test('splitting a matching pair creates two playable hands', async ({ page }) =>
   await page.evaluate(() => {
     Math.random = () => 0.72
   })
-  await page.getByRole('button', { name: 'Go to Blackjack Table' }).click()
+  await page.getByRole('button', { name: 'Play Black Jack' }).click()
   await expect(page).toHaveURL(/\/blackjack/)
 
   const chip = page.getByRole('button', { name: /1 chip/i }).first()
@@ -67,7 +75,7 @@ test('double down doubles the wager and deals exactly one card', async ({
   await page.evaluate(() => {
     Math.random = () => 0.72
   })
-  await page.getByRole('button', { name: 'Go to Blackjack Table' }).click()
+  await page.getByRole('button', { name: 'Play Black Jack' }).click()
   await expect(page).toHaveURL(/\/blackjack/)
 
   const chip = page.getByRole('button', { name: /1 chip/i }).first()

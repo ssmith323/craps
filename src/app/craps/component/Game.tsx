@@ -1,5 +1,7 @@
 import { use, useEffect, useState } from 'react'
 
+import { Header } from '@/app/common/Header'
+
 import { GameActionBar } from '../../common/GameActionBar'
 import { useToast } from '../../common/ToastContext'
 import { useCheckWinners } from '../context/useCheckWinners'
@@ -41,8 +43,9 @@ export const Game = () => {
   }, [state, check, setState])
 
   return (
-    <main className="grid grid-cols-3">
-      <div className="col-span-3 p-4">
+    <main className="grid min-h-screen grid-cols-3 bg-[#09090b] text-white">
+      <Header tableName="Table 01" gameName="Craps" />
+      <div className="col-span-3 p-4 pt-2">
         <Mat />
       </div>
       <Actions />

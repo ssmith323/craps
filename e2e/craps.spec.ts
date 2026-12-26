@@ -3,7 +3,7 @@ import { expect, Page, test } from '@playwright/test'
 const startCraps = async (page: Page, startingMoney = 1250) => {
   await page.goto('/')
   await page.getByLabel('Starting Money').fill(String(startingMoney))
-  await page.getByRole('button', { name: 'Go to Craps Table' }).click()
+  await page.getByRole('button', { name: 'Play Craps' }).click()
 }
 
 test('craps exposes balance and roll dice in the shared action bar', async ({

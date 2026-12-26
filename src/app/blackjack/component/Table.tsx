@@ -6,10 +6,10 @@ import { Chip } from '@/app/common/Chip'
 import { ChipTray } from '@/app/common/ChipTray'
 import { Droppable } from '@/app/common/DragAndDrop/Droppable'
 import { GameActionBar } from '@/app/common/GameActionBar'
+import { Header } from '@/app/common/Header'
 import { useToast } from '@/app/common/ToastContext'
 import { useUserContext } from '@/app/craps/context/UserContext'
 
-import { CASINO_NAME } from '../../constants'
 import { useBlackjackContext } from '../context/BlackjackContext'
 import { Hand } from './hand'
 
@@ -54,14 +54,7 @@ export const Table = () => {
   return (
     <DndContext onDragEnd={handleDrag}>
       <main className="min-h-screen overflow-hidden bg-[#09090b] pb-24 text-white">
-        <header className="px-6 pt-5">
-          <div className="text-xl font-bold uppercase tracking-[.35em]">
-            {CASINO_NAME} Casino
-          </div>
-          <div className="mt-1 text-xs uppercase tracking-[.35em] text-red-300">
-            Black Jack / Table 01
-          </div>
-        </header>
+        <Header tableName="Table 01" gameName="Black Jack" />
 
         <section className="relative mx-auto mt-5 h-[580px] max-w-6xl overflow-hidden rounded-[50%/18%] border-4 border-zinc-700 bg-zinc-950 shadow-[0_28px_70px_rgba(0,0,0,.7)]">
           <div className="absolute inset-x-0 top-0 h-24 rounded-t-[50%] border-b border-red-200/50 bg-gradient-to-b from-red-500 to-red-900" />
@@ -86,10 +79,11 @@ export const Table = () => {
             <div className="flex max-w-[85%] items-end justify-center gap-5">
               {playerHands.map((hand, index) => (
                 <div
-                  key={hand.map((card) => `${card.suit}-${card.rank}`).join('|')}
+                  key={hand
+                    .map((card) => `${card.suit}-${card.rank}`)
+                    .join('|')}
                   className={
-                    gameState === 'player-playing' &&
-                    activeHandIndex === index
+                    gameState === 'player-playing' && activeHandIndex === index
                       ? 'rounded-xl border border-yellow-300 p-2'
                       : 'p-2'
                   }
@@ -120,12 +114,11 @@ export const Table = () => {
           </Droppable>
 
           <div className="absolute bottom-8 left-[18%] z-10">
-            {(gameState === 'init' || gameState === 'gameover') && (
-              <ChipTray />
-            )}
+            {(gameState === 'init' || gameState === 'gameover') && <ChipTray />}
           </div>
           <div className="absolute bottom-8 right-8 text-xs uppercase tracking-[.25em] text-red-100">
-            Deck left <span className="ml-1 text-white">{deck.cards.length}</span>
+            Deck left{' '}
+            <span className="ml-1 text-white">{deck.cards.length}</span>
           </div>
         </section>
       </main>
