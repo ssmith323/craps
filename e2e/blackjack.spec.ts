@@ -81,6 +81,8 @@ test('double down doubles the wager and deals exactly one card', async ({
   await page.getByRole('button', { name: 'Double down' }).click()
 
   await expect(page.getByText('$1,248')).toBeVisible()
-  await expect(page.getByText(/: Ten/)).toBeVisible()
+  await expect(
+    page.locator('[aria-label="Player hand"] [data-testid="playing-card"]'),
+  ).toHaveCount(3)
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible()
 })
