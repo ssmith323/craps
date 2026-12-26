@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+
 import { Chip } from '../../../common/Chip'
 import { Droppable } from '../../../common/DragAndDrop/Droppable'
 import { FIELD_BETS } from '../../bets'

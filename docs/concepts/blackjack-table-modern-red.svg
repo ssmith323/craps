@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090b"/>
+      <stop offset="0.58" stop-color="#171014"/>
+      <stop offset="1" stop-color="#3a0d17"/>
+    </linearGradient>
+    <linearGradient id="felt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#21483e"/>
+      <stop offset="1" stop-color="#102d29"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".58"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="120" cy="700" r="330" fill="#dc2626" opacity=".08"/>
+  <text x="70" y="78" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="5">REDLINE CASINO</text>
+  <text x="70" y="108" fill="#f87171" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3">BLACK JACK / CONCEPT 01</text>
+
+  <g filter="url(#shadow)">
+    <path d="M160 242 Q600 92 1040 242 L1120 660 Q600 760 80 660 Z" fill="#09090b" stroke="#4b4b4b" stroke-width="4"/>
+    <path d="M122 246 Q600 112 1078 246 L1098 316 Q600 205 102 316 Z" fill="#dc2626" stroke="#fecaca" stroke-opacity=".5"/>
+    <path d="M170 318 Q600 195 1030 318 L1080 618 Q600 710 120 618 Z" fill="url(#felt)" stroke="#d8b4b4" stroke-opacity=".22" stroke-width="3"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#fff">
+    <text x="600" y="270" font-size="15" letter-spacing="7" fill="#fecaca">DEALER</text>
+    <g transform="translate(470 295)">
+      <rect width="78" height="112" rx="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="3"/>
+      <text x="18" y="28" text-anchor="start" fill="#18181b" font-size="20" font-weight="700">A</text>
+      <text x="39" y="70" text-anchor="middle" fill="#dc2626" font-size="38">♥</text>
+    </g>
+    <g transform="translate(560 295) rotate(5 39 56)">
+      <rect width="78" height="112" rx="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="3"/>
+      <text x="18" y="28" text-anchor="start" fill="#18181b" font-size="20" font-weight="700">K</text>
+      <text x="39" y="70" text-anchor="middle" fill="#18181b" font-size="38">♠</text>
+    </g>
+    <g transform="translate(650 295) rotate(-4 39 56)">
+      <rect width="78" height="112" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="3"/>
+      <path d="M39 25 L58 86 L20 86 Z" fill="#60a5fa" opacity=".5"/>
+      <text x="39" y="67" fill="#fff" font-size="15" font-weight="700">R</text>
+    </g>
+
+    <text x="600" y="470" font-size="15" letter-spacing="7" fill="#fecaca">PLAYER</text>
+    <g transform="translate(470 485)">
+      <rect width="78" height="112" rx="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="3"/>
+      <text x="18" y="28" text-anchor="start" fill="#18181b" font-size="20" font-weight="700">10</text>
+      <text x="39" y="70" text-anchor="middle" fill="#18181b" font-size="38">♣</text>
+    </g>
+    <g transform="translate(560 485) rotate(-3 39 56)">
+      <rect width="78" height="112" rx="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="3"/>
+      <text x="18" y="28" text-anchor="start" fill="#dc2626" font-size="20" font-weight="700">8</text>
+      <text x="39" y="70" text-anchor="middle" fill="#dc2626" font-size="38">♦</text>
+    </g>
+    <g transform="translate(650 485) rotate(4 39 56)">
+      <rect width="78" height="112" rx="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="3"/>
+      <text x="18" y="28" text-anchor="start" fill="#18181b" font-size="20" font-weight="700">5</text>
+      <text x="39" y="70" text-anchor="middle" fill="#18181b" font-size="38">♠</text>
+    </g>
+
+    <circle cx="825" cy="565" r="52" fill="#09090b" stroke="#fecaca" stroke-width="3"/>
+    <text x="825" y="572" font-size="24" font-weight="700">$25</text>
+    <text x="825" y="630" font-size="12" letter-spacing="3" fill="#fecaca">BET</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="70" y="690" width="1060" height="72" rx="36" fill="#09090b" stroke="#fff" stroke-opacity=".18"/>
+    <circle cx="112" cy="726" r="22" fill="#dc2626"/>
+    <text x="112" y="732" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">$25</text>
+    <text x="155" y="717" fill="#fff" font-size="14" font-weight="700">PLAYER BALANCE</text>
+    <text x="155" y="738" fill="#f87171" font-size="18" font-weight="700">$1,250</text>
+    <rect x="735" y="705" width="110" height="42" rx="21" fill="#27272a" stroke="#fff" stroke-opacity=".25"/>
+    <text x="790" y="732" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">HIT</text>
+    <rect x="855" y="705" width="110" height="42" rx="21" fill="#27272a" stroke="#fff" stroke-opacity=".25"/>
+    <text x="910" y="732" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">STAND</text>
+    <rect x="975" y="705" width="125" height="42" rx="21" fill="#dc2626"/>
+    <text x="1037" y="732" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">DOUBLE</text>
+  </g>
+</svg>

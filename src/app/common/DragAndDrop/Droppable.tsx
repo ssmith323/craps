@@ -1,5 +1,5 @@
-import React, { FC, PropsWithChildren } from 'react'
 import { useDroppable } from '@dnd-kit/core'
+import React, { FC, PropsWithChildren } from 'react'
 
 interface DroppableProps {
   id: string

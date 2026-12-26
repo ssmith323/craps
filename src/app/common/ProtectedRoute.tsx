@@ -1,5 +1,6 @@
-import { FC, PropsWithChildren } from 'react'
 import { useRouter } from 'next/navigation'
+import { FC, PropsWithChildren } from 'react'
+
 import { useUserContext } from '../craps/context/UserContext'
 
 const ProtectedRoute: FC<PropsWithChildren> = ({ children }) => {

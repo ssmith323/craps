@@ -1,6 +1,5 @@
-/* eslint-disable no-unused-vars */
 'use client'
-import { Dispatch, SetStateAction, createContext } from 'react'
+import { createContext,Dispatch, SetStateAction } from 'react'
 
 export enum GameState {
   INIT,
@@ -15,7 +14,7 @@ interface Game {
   setDie1: Dispatch<SetStateAction<number>>
   setDie2: Dispatch<SetStateAction<number>>
   state: GameState
-  setState: any
+  setState: Dispatch<SetStateAction<GameState>>
   point: number | null
   setPoint: Dispatch<SetStateAction<number | null>>
 }

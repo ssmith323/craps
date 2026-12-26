@@ -1,6 +1,6 @@
 import { ComponentPropsWithoutRef, FC } from 'react'
 
-interface ButtonProps extends ComponentPropsWithoutRef<'button'> {}
+type ButtonProps = ComponentPropsWithoutRef<'button'>
 
 export const Button: FC<ButtonProps> = ({ children, ...props }) => {
   return (

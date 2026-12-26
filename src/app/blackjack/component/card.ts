@@ -5,22 +5,6 @@ export enum SuitIcon {
   'Spades' = '♠',
 }
 
-export enum CardNumberValue {
-  'Two' = 2,
-  'Three' = 3,
-  'Four' = 4,
-  'Five' = 5,
-  'Six' = 6,
-  'Seven' = 7,
-  'Eight' = 8,
-  'Nine' = 9,
-  'Ten' = 10,
-  'Jack' = 10,
-  'Queen' = 10,
-  'King' = 10,
-  'Ace' = 11,
-}
-
 export enum Suit {
   'Hearts' = 'Hearts',
   'Diamonds' = 'Diamonds',
@@ -28,7 +12,7 @@ export enum Suit {
   'Spades' = 'Spades',
 }
 
-export enum CardNumber {
+export enum Rank {
   'Two' = 'Two',
   'Three' = 'Three',
   'Four' = 'Four',
@@ -43,4 +27,21 @@ export enum CardNumber {
   'King' = 'King',
   'Ace' = 'Ace',
 }
-export type Card = { suit: Suit; value: CardNumber }
+
+export const RANK_INFO: Record<Rank, { label: string; value: number }> = {
+  [Rank.Two]: { label: '2', value: 2 },
+  [Rank.Three]: { label: '3', value: 3 },
+  [Rank.Four]: { label: '4', value: 4 },
+  [Rank.Five]: { label: '5', value: 5 },
+  [Rank.Six]: { label: '6', value: 6 },
+  [Rank.Seven]: { label: '7', value: 7 },
+  [Rank.Eight]: { label: '8', value: 8 },
+  [Rank.Nine]: { label: '9', value: 9 },
+  [Rank.Ten]: { label: '10', value: 10 },
+  [Rank.Jack]: { label: 'J', value: 10 },
+  [Rank.Queen]: { label: 'Q', value: 10 },
+  [Rank.King]: { label: 'K', value: 10 },
+  [Rank.Ace]: { label: 'A', value: 11 },
+}
+
+export type Card = { suit: Suit; rank: Rank }

@@ -1,14 +1,19 @@
 import { FC, PropsWithChildren, useState } from 'react'
+
 import { HistoryContext, IRoll } from './HistoryContext'
 
 export const HistoryProvider: FC<PropsWithChildren> = ({ children }) => {
   const [rolls, setRolls] = useState<IRoll[]>([])
 
-  const addRoll = (roll: IRoll) => setRolls((rolls) => [...rolls, roll])
+  const addRoll = (roll: Omit<IRoll, 'id'>) =>
+    setRolls((rolls) => [
+      ...rolls,
+      { ...roll, id: `${roll.shooter}-${roll.roll}-${rolls.length}` },
+    ])
 
   return (
-    <HistoryContext.Provider value={{ rolls, addRoll }}>
+    <HistoryContext value={{ rolls, addRoll }}>
       {children}
-    </HistoryContext.Provider>
+    </HistoryContext>
   )
 }

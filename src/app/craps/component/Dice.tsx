@@ -1,11 +1,12 @@
-import { FC, useContext } from 'react'
+import { FC, use } from 'react'
+
 import { GameContext } from '../GameContext'
-import { OneDie } from './die/OneDice'
-import { TwoDie } from './die/TwoDice'
-import { ThreeDie } from './die/ThreeDice'
-import { FourDie } from './die/FourDice'
 import { FiveDie } from './die/FiveDice'
+import { FourDie } from './die/FourDice'
+import { OneDie } from './die/OneDice'
 import { SixDie } from './die/SixDice'
+import { ThreeDie } from './die/ThreeDice'
+import { TwoDie } from './die/TwoDice'
 
 interface DiceProps {
   num: number
@@ -31,7 +32,7 @@ const Dice: FC<DiceProps> = ({ num }) => {
 }
 
 export const Dices = () => {
-  const { die1, die2 } = useContext(GameContext)
+  const { die1, die2 } = use(GameContext)
 
   return (
     <div className="absolute right-2 bottom-2 flex justify-around">
