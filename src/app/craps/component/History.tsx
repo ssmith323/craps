@@ -1,11 +1,12 @@
-import { useContext, useState } from 'react'
-import { HistoryContext } from '../context/HistoryContext'
-import { Drawer } from '../../common/Drawer'
+import { use, useState } from 'react'
+
 import { Button } from '../../common/Button'
+import { Drawer } from '../../common/Drawer'
+import { HistoryContext } from '../context/HistoryContext'
 
 const cellStyle = 'px-2'
 export const History = () => {
-  const { rolls } = useContext(HistoryContext)
+  const { rolls } = use(HistoryContext)
   const [open, setOpen] = useState(false)
 
   return (
@@ -28,8 +29,8 @@ export const History = () => {
               </tr>
             </thead>
             <tbody className="">
-              {rolls.map((roll, i) => (
-                <tr key={i} className="pb-1">
+              {rolls.map((roll) => (
+                <tr key={roll.id} className="pb-1">
                   <td className={cellStyle}>{roll.shooter}</td>
                   <td className={cellStyle}>{roll.roll}</td>
                   <td className={cellStyle}>{roll.bet}</td>

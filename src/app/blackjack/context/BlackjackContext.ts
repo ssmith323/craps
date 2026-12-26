@@ -1,7 +1,8 @@
-import { createContext, Dispatch, SetStateAction, useContext } from 'react'
-import { BLACKJACK_GAME_STATE } from '../types'
+import { createContext, Dispatch, SetStateAction, use } from 'react'
+
 import { Card } from '../component/card'
 import Deck from '../component/deck'
+import { BLACKJACK_GAME_STATE } from '../types'
 
 interface IBlackjack {
   bet: number | null
@@ -20,7 +21,7 @@ interface IBlackjack {
 export const BlackjackContext = createContext<IBlackjack>({} as IBlackjack)
 
 export const useBlackjackContext = () => {
-  const context = useContext(BlackjackContext)
+  const context = use(BlackjackContext)
   if (!context) {
     throw new Error(
       'useBlackjackContext must be used within a BlackjackProvider',

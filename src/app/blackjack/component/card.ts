@@ -5,22 +5,6 @@ export enum SuitIcon {
   'Spades' = '♠',
 }
 
-export enum CardNumberValue {
-  'Two' = 2,
-  'Three' = 3,
-  'Four' = 4,
-  'Five' = 5,
-  'Six' = 6,
-  'Seven' = 7,
-  'Eight' = 8,
-  'Nine' = 9,
-  'Ten' = 10,
-  'Jack' = 10,
-  'Queen' = 10,
-  'King' = 10,
-  'Ace' = 11,
-}
-
 export enum Suit {
   'Hearts' = 'Hearts',
   'Diamonds' = 'Diamonds',
@@ -42,5 +26,21 @@ export enum CardNumber {
   'Queen' = 'Queen',
   'King' = 'King',
   'Ace' = 'Ace',
+}
+
+export const CardNumberValue: Record<CardNumber, number> = {
+  [CardNumber.Two]: 2,
+  [CardNumber.Three]: 3,
+  [CardNumber.Four]: 4,
+  [CardNumber.Five]: 5,
+  [CardNumber.Six]: 6,
+  [CardNumber.Seven]: 7,
+  [CardNumber.Eight]: 8,
+  [CardNumber.Nine]: 9,
+  [CardNumber.Ten]: 10,
+  [CardNumber.Jack]: 10,
+  [CardNumber.Queen]: 10,
+  [CardNumber.King]: 10,
+  [CardNumber.Ace]: 11,
 }
 export type Card = { suit: Suit; value: CardNumber }

@@ -1,8 +1,10 @@
+import { FC, useState } from 'react'
+
 import { Input } from '@/app/common/Input'
 import { useToast } from '@/app/common/ToastContext'
 import { HARDWAYS_NUMBERS } from '@/app/craps/bets'
 import { useUserContext } from '@/app/craps/context/UserContext'
-import { FC, useState } from 'react'
+
 import { Button } from '../../../common/Button'
 import { useCrapsContext } from '../../context/CrapsBetsContext'
 

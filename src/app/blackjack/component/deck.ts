@@ -1,4 +1,4 @@
-import { Card, Suit, CardNumber } from './card'
+import { Card, CardNumber,Suit } from './card'
 
 class Deck {
   cards: Card[]

@@ -1,14 +1,24 @@
 'use client'
-import { createContext, useContext } from 'react'
+import { createContext, use } from 'react'
 
-export const ToastContext = createContext<any>({} as any)
+interface ToastContextValue {
+  addToast: (
+    message: string,
+    type: 'success' | 'error' | 'info',
+  ) => void
+}
+
+export const ToastContext = createContext<ToastContextValue | null>(null)
 
 export const useToast = () => {
-  const { addToast } = useContext(ToastContext)
+  const context = use(ToastContext)
+  if (!context) {
+    throw new Error('useToast must be used within a ToastProvider')
+  }
 
   return {
-    success: (message: string) => addToast(message, 'success'),
-    error: (message: string) => addToast(message, 'error'),
-    info: (message: string) => addToast(message, 'info'),
+    success: (message: string) => context.addToast(message, 'success'),
+    error: (message: string) => context.addToast(message, 'error'),
+    info: (message: string) => context.addToast(message, 'info'),
   }
 }

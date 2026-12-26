@@ -2,6 +2,7 @@
 import { createContext } from 'react'
 
 export interface IRoll {
+  id: string
   shooter: number
   roll: number
   bet: number
@@ -11,7 +12,7 @@ export interface IRoll {
 
 interface IHistory {
   rolls: IRoll[]
-  addRoll: (roll: IRoll) => void
+  addRoll: (roll: Omit<IRoll, 'id'>) => void
 }
 
 export const HistoryContext = createContext<IHistory>({} as IHistory)

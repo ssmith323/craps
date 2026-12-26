@@ -1,10 +1,11 @@
-import { useContext } from 'react'
+import { use } from 'react'
+
 import { useCrapsContext } from './CrapsBetsContext'
 import { HistoryContext } from './HistoryContext'
 
 export const useHistory = () => {
   const { bets } = useCrapsContext()
-  const { rolls, addRoll } = useContext(HistoryContext)
+  const { rolls, addRoll } = use(HistoryContext)
   const getTotalBet = (): number => {
     return Object.values(bets)
       .filter((val) => typeof val === 'number')

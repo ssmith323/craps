@@ -1,5 +1,7 @@
+import { use } from 'react'
+
 import { useToast } from '@/app/common/ToastContext'
-import { useContext } from 'react'
+
 import { Chip } from '../../../common/Chip'
 import { Droppable } from '../../../common/DragAndDrop/Droppable'
 import { useCrapsContext } from '../../context/CrapsBetsContext'
@@ -11,7 +13,7 @@ export const PassLine = () => {
   const {
     bets: { pass, setPass, odds, setOdds },
   } = useCrapsContext()
-  const { point } = useContext(GameContext)
+  const { point } = use(GameContext)
   const toast = useToast()
 
   const removeBet = () => {

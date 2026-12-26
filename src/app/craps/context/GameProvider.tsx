@@ -1,6 +1,7 @@
 import { FC, useState } from 'react'
-import { GameContext, GameState } from '../GameContext'
+
 import { Game } from '../component/Game'
+import { GameContext, GameState } from '../GameContext'
 import { HistoryProvider } from './HistoryProvider'
 
 export const GameProvider: FC = () => {
@@ -11,7 +12,7 @@ export const GameProvider: FC = () => {
 
   return (
     <HistoryProvider>
-      <GameContext.Provider
+      <GameContext
         value={{
           die1,
           die2,
@@ -24,7 +25,7 @@ export const GameProvider: FC = () => {
         }}
       >
         <Game />
-      </GameContext.Provider>
+      </GameContext>
     </HistoryProvider>
   )
 }

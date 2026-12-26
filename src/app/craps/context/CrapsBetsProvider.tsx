@@ -1,11 +1,26 @@
 'use client'
 import { FC, PropsWithChildren, useState } from 'react'
+
 import { CrapsContext } from './CrapsBetsContext'
 
 export const CrapsBetsProvider: FC<PropsWithChildren> = ({ children }) => {
   const [fieldBet, setFieldBet] = useState<number | null>(null)
   const [passBet, setPassBet] = useState<number | null>(null)
   const [odds, setOdds] = useState<number | null>(null)
+  const [comeBet, setComeBet] = useState<number | null>(null)
+  const [come4, setCome4] = useState<number | null>(null)
+  const [come5, setCome5] = useState<number | null>(null)
+  const [come6, setCome6] = useState<number | null>(null)
+  const [come8, setCome8] = useState<number | null>(null)
+  const [come9, setCome9] = useState<number | null>(null)
+  const [come10, setCome10] = useState<number | null>(null)
+  const [dontComeBet, setDontComeBet] = useState<number | null>(null)
+  const [dontCome4, setDontCome4] = useState<number | null>(null)
+  const [dontCome5, setDontCome5] = useState<number | null>(null)
+  const [dontCome6, setDontCome6] = useState<number | null>(null)
+  const [dontCome8, setDontCome8] = useState<number | null>(null)
+  const [dontCome9, setDontCome9] = useState<number | null>(null)
+  const [dontCome10, setDontCome10] = useState<number | null>(null)
   const [place4, setPlace4] = useState<number | null>(null)
   const [place5, setPlace5] = useState<number | null>(null)
   const [place6, setPlace6] = useState<number | null>(null)
@@ -18,7 +33,7 @@ export const CrapsBetsProvider: FC<PropsWithChildren> = ({ children }) => {
   const [hard10, setHard10] = useState<number | null>(null)
 
   return (
-    <CrapsContext.Provider
+    <CrapsContext
       value={{
         bets: {
           field: fieldBet,
@@ -27,6 +42,34 @@ export const CrapsBetsProvider: FC<PropsWithChildren> = ({ children }) => {
           setPass: setPassBet,
           setOdds,
           odds,
+          come: comeBet,
+          setCome: setComeBet,
+          come4,
+          setCome4,
+          come5,
+          setCome5,
+          come6,
+          setCome6,
+          come8,
+          setCome8,
+          come9,
+          setCome9,
+          come10,
+          setCome10,
+          dontCome: dontComeBet,
+          setDontCome: setDontComeBet,
+          dontCome4,
+          setDontCome4,
+          dontCome5,
+          setDontCome5,
+          dontCome6,
+          setDontCome6,
+          dontCome8,
+          setDontCome8,
+          dontCome9,
+          setDontCome9,
+          dontCome10,
+          setDontCome10,
           place6,
           setPlace6,
           place10,
@@ -51,14 +94,6 @@ export const CrapsBetsProvider: FC<PropsWithChildren> = ({ children }) => {
       }}
     >
       {children}
-    </CrapsContext.Provider>
+    </CrapsContext>
   )
-}
-
-export const useCrapsBets = () => {
-  const context = CrapsContext
-  if (!context) {
-    throw new Error('useCrapsBets must be used within a CrapsBetsProvider')
-  }
-  return context
 }

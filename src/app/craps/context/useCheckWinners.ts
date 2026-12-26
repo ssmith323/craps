@@ -1,7 +1,7 @@
-/* eslint-disable no-unused-vars */
-import { useContext } from 'react'
+import { use } from 'react'
+
+import { FIELD_BETS,PLACE_NUMBERS } from '../bets'
 import { GameContext } from '../GameContext'
-import { HARDWAYS_BETS, PLACE_NUMBERS, FIELD_BETS } from '../bets'
 
 export enum BetResults {
   PAY = 'PAY',
@@ -9,7 +9,7 @@ export enum BetResults {
   COLLECT = 'COLLECT',
 }
 
-interface IHardwayResults {
+export interface IHardwayResults {
   four: BetResults
   six: BetResults
   eight: BetResults
@@ -18,6 +18,8 @@ interface IHardwayResults {
 
 export interface IGameResults {
   pass: BetResults
+  come: BetResults
+  dontCome: BetResults
   field: BetResults
   odds: BetResults
   place: BetResults
@@ -25,8 +27,10 @@ export interface IGameResults {
   crapOut: boolean
 }
 
-const init: IGameResults = {
+const createInitialResults = (): IGameResults => ({
   pass: BetResults.STAY,
+  come: BetResults.STAY,
+  dontCome: BetResults.STAY,
   field: BetResults.STAY,
   odds: BetResults.STAY,
   place: BetResults.STAY,
@@ -37,31 +41,49 @@ const init: IGameResults = {
     ten: BetResults.STAY,
   },
   crapOut: false,
-}
+})
 
-const hardwaysCheck = (die1: number, die2: number) => {
+export const checkHardways = (
+  die1: number,
+  die2: number,
+): IHardwayResults => {
   const hardways: IHardwayResults = {
     four: BetResults.STAY,
     six: BetResults.STAY,
     eight: BetResults.STAY,
     ten: BetResults.STAY,
   }
-  for (const [key, value] of HARDWAYS_BETS.entries()) {
-    if (key === die1 + die2) {
-      if (die1 === die2) {
-        ;(hardways as any)[value] = BetResults.PAY
-      } else {
-        ;(hardways as any)[value] = BetResults.COLLECT
-      }
+
+  if (die1 + die2 === 7) {
+    hardways.four = BetResults.COLLECT
+    hardways.six = BetResults.COLLECT
+    hardways.eight = BetResults.COLLECT
+    hardways.ten = BetResults.COLLECT
+    return hardways
+  }
+
+  const hardwayKey = ({
+    4: 'four',
+    6: 'six',
+    8: 'eight',
+    10: 'ten',
+  } as const)[die1 + die2 as 4 | 6 | 8 | 10]
+
+  if (hardwayKey) {
+    if (die1 === die2) {
+      hardways[hardwayKey] = BetResults.PAY
+    } else {
+      hardways[hardwayKey] = BetResults.COLLECT
     }
   }
+
   return hardways
 }
 
 export const useCheckWinners = () => {
-  const { die1, die2, point, setPoint } = useContext(GameContext)
+  const { die1, die2, point, setPoint } = use(GameContext)
   const check = (): IGameResults => {
-    const results = { ...init }
+    const results = createInitialResults()
     const totalRoll = die1 + die2
 
     if (point == null) {
@@ -78,15 +100,12 @@ export const useCheckWinners = () => {
         setPoint(null)
         return {
           pass: BetResults.COLLECT,
+          come: BetResults.PAY,
+          dontCome: BetResults.COLLECT,
           field: BetResults.COLLECT,
           odds: BetResults.COLLECT,
           place: BetResults.COLLECT,
-          hardways: {
-            four: BetResults.COLLECT,
-            six: BetResults.COLLECT,
-            eight: BetResults.COLLECT,
-            ten: BetResults.COLLECT,
-          },
+          hardways: checkHardways(die1, die2),
           crapOut: true,
         }
       } else if (totalRoll === point) {
@@ -104,7 +123,23 @@ export const useCheckWinners = () => {
       results.field = BetResults.COLLECT
     }
 
-    results.hardways = hardwaysCheck(die1, die2)
+    if (totalRoll === 7 || totalRoll === 11) {
+      results.come = BetResults.PAY
+    } else if ([2, 3, 12].includes(totalRoll)) {
+      results.come = BetResults.COLLECT
+    }
+
+    if ([7, 11].includes(totalRoll)) {
+      results.dontCome = BetResults.COLLECT
+    } else if ([2, 3].includes(totalRoll)) {
+      results.dontCome = BetResults.PAY
+    }
+
+    if (totalRoll === 12) {
+      results.dontCome = BetResults.STAY
+    }
+
+    results.hardways = checkHardways(die1, die2)
 
     return results
   }

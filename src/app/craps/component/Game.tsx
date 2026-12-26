@@ -1,19 +1,20 @@
+import { use, useEffect, useState } from 'react'
+
+import { useToast } from '../../common/ToastContext'
+import { UserView } from '../../common/UserView'
+import { useCheckWinners } from '../context/useCheckWinners'
+import { useHistory } from '../context/useHistory'
+import { usePayout } from '../context/usePayout'
+import { GameContext, GameState } from '../GameContext'
 import { Actions } from './Actions'
 import { Mat } from './Mat'
-import { useCheckWinners } from '../context/useCheckWinners'
-import { useContext, useEffect, useState } from 'react'
-import { GameContext, GameState } from '../GameContext'
-import { UserView } from '../../common/UserView'
-import { usePayout } from '../context/usePayout'
-import { useHistory } from '../context/useHistory'
-import { useToast } from '../../common/ToastContext'
 
 export const Game = () => {
   const check = useCheckWinners()
   const payout = usePayout()
   const toast = useToast()
   const { addHistory, getTotalBet, totalDamage } = useHistory()
-  const { state, setState, die1, die2 } = useContext(GameContext)
+  const { state, setState, die1, die2 } = use(GameContext)
 
   const [shooter, setShooter] = useState(0)
   useEffect(() => {
@@ -31,11 +32,11 @@ export const Game = () => {
         } else {
           toast.error(`You lost ${Math.abs(shooterDamage)}`)
         }
-        setShooter((shooter) => ++shooter)
+        queueMicrotask(() => setShooter((shooter) => shooter + 1))
       }
       setState(GameState.INIT)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [state, check, setState])
 
   return (

@@ -1,6 +1,8 @@
+import { FC } from 'react'
+
 import { PLACE_BETS_TYPE } from '@/app/craps/bets'
 import { useCrapsContext } from '@/app/craps/context/CrapsBetsContext'
-import { FC } from 'react'
+
 import { Chip } from '../../../../common/Chip'
 import { Droppable } from '../../../../common/DragAndDrop/Droppable'
 import { useUserContext } from '../../../context/UserContext'

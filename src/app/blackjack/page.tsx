@@ -1,8 +1,8 @@
 'use client'
 import ProtectedRoute from '../common/ProtectedRoute'
-import { BlackjacProvider } from './context/BlackjackProvider'
-import { Table } from './component/Table'
 import { UserView } from '../common/UserView'
+import { Table } from './component/Table'
+import { BlackjacProvider } from './context/BlackjackProvider'
 
 export default function BlackjackTable() {
   return (

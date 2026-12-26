@@ -1,6 +1,6 @@
 import { ComponentPropsWithoutRef, FC, useId } from 'react'
 
-interface InputProps extends ComponentPropsWithoutRef<'input'> {}
+type InputProps = ComponentPropsWithoutRef<'input'>
 
 export const Input: FC<InputProps> = ({ children, ...props }) => {
   const id = useId()

@@ -1,5 +1,7 @@
+import { FC, use } from 'react'
+
 import { GameContext, GameState } from '@/app/craps/GameContext'
-import { FC, useContext } from 'react'
+
 import { Button } from '../../../common/Button'
 
 const getDiceRoll = () => {
@@ -8,7 +10,7 @@ const getDiceRoll = () => {
 
 export const RollButton: FC = () => {
   const { die1, die2, setDie1, setDie2, state, setState } =
-    useContext(GameContext)
+    use(GameContext)
 
   const roll = () => {
     setState(GameState.ROLLING)

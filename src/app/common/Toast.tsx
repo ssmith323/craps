@@ -1,5 +1,6 @@
-import { AlertLevel } from '@/app/common/ToastProvider'
 import clsx from 'clsx'
+
+import { AlertLevel } from '@/app/common/ToastProvider'
 
 interface ToastProps {
   message: string

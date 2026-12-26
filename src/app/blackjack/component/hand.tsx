@@ -1,6 +1,7 @@
 import clsx from 'clsx'
-import { Card, Suit, SuitIcon } from './card'
+
 import { BLACKJACK_GAME_STATE } from '../types'
+import { Card, Suit, SuitIcon } from './card'
 
 interface HandProps {
   cards: Card[]

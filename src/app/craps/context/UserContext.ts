@@ -1,5 +1,5 @@
 'use client'
-import { Dispatch, SetStateAction, createContext, useContext } from 'react'
+import { createContext, Dispatch, SetStateAction, use } from 'react'
 
 interface IUser {
   money: number
@@ -9,7 +9,7 @@ interface IUser {
 export const UserContext = createContext<IUser>({} as IUser)
 
 export const useUserContext = () => {
-  const context = useContext(UserContext)
+  const context = use(UserContext)
   if (!context) {
     throw new Error('useUserContext must be used within a UserProvider')
   }

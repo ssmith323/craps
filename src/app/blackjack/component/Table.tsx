@@ -1,13 +1,15 @@
 'use client'
+import { DndContext, DragEndEvent } from '@dnd-kit/core'
+
 import { Button } from '@/app/common/Button'
-import { useBlackjackContext } from '../context/BlackjackContext'
-import { Hand } from './hand'
-import { useToast } from '@/app/common/ToastContext'
-import { DndContext } from '@dnd-kit/core'
+import { Chip } from '@/app/common/Chip'
 import { ChipTray } from '@/app/common/ChipTray'
 import { Droppable } from '@/app/common/DragAndDrop/Droppable'
-import { Chip } from '@/app/common/Chip'
+import { useToast } from '@/app/common/ToastContext'
 import { useUserContext } from '@/app/craps/context/UserContext'
+
+import { useBlackjackContext } from '../context/BlackjackContext'
+import { Hand } from './hand'
 
 export const Table = () => {
   const {
@@ -31,16 +33,12 @@ export const Table = () => {
     setMoney((money) => money + (bet ?? 0))
   }
 
-  const handleDrag = (evt: any) => {
-    const num = parseInt(evt.active.id ?? '0')
+  const handleDrag = (event: DragEndEvent) => {
+    const num = parseInt(String(event.active.id ?? '0'), 10)
     if (money >= num) {
-      try {
-        setBet((b) => (b ?? 0) + num)
-        setMoney((money) => money - num)
-        toast.success('Nice bet!')
-      } catch (error) {
-        toast.error('Not valid bet')
-      }
+      setBet((b) => (b ?? 0) + num)
+      setMoney((money) => money - num)
+      toast.success('Nice bet!')
     } else {
       toast.error('Not enough money to place the bet')
     }
