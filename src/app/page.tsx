@@ -11,10 +11,10 @@ export default function Home() {
   const router = useRouter()
   const toast = useToast()
   const { setMoney } = useUserContext()
-  const [initalMoney, setInitalMoney] = useState<number>(0)
+  const [initalMoney, setInitalMoney] = useState<number | ''>('')
 
   const startGame = (path: string) => {
-    if (!initalMoney) {
+    if (initalMoney === '' || !Number.isFinite(initalMoney) || initalMoney <= 0) {
       toast.error('Please enter a valid amount of money')
       return
     }
@@ -28,10 +28,11 @@ export default function Home() {
         <Input
           type="number"
           placeholder="Money"
-          onChange={(event) =>
-            setInitalMoney(parseInt(event.currentTarget.value, 10))
-          }
-          value={initalMoney ?? ''}
+          onChange={(event) => {
+            const value = event.currentTarget.value
+            setInitalMoney(value === '' ? '' : Number(value))
+          }}
+          value={initalMoney}
         >
           Starting Money
         </Input>

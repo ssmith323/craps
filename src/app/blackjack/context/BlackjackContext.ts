@@ -10,11 +10,18 @@ interface IBlackjack {
   stand: () => void
   hit: () => void
   deal: () => void
+  split: () => void
+  doubleDown: () => void
+  canSplit: boolean
+  canDoubleDown: boolean
   dealerScore: number
   playerScore: number
   gameState: BLACKJACK_GAME_STATE
   dealerHand: Card[]
   playerHand: Card[]
+  playerHands: Card[][]
+  playerScores: number[]
+  activeHandIndex: number
   deck: Deck
 }
 

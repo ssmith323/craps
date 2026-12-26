@@ -3,7 +3,6 @@ import { FC } from 'react'
 import { History } from '../History'
 import { AllHardwaysButton } from './AllHardwaysButton'
 import { AllPlaceBetsButton } from './AllPlaceBetsButton'
-import { RollButton } from './RollButton'
 
 export const Actions: FC = () => {
   return (
@@ -15,7 +14,6 @@ export const Actions: FC = () => {
           <AllPlaceBetsButton />
         </div>
       </div>
-      <RollButton />
       <History />
     </div>
   )

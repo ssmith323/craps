@@ -1,12 +1,13 @@
 import { use, useEffect, useState } from 'react'
 
+import { GameActionBar } from '../../common/GameActionBar'
 import { useToast } from '../../common/ToastContext'
-import { UserView } from '../../common/UserView'
 import { useCheckWinners } from '../context/useCheckWinners'
 import { useHistory } from '../context/useHistory'
 import { usePayout } from '../context/usePayout'
 import { GameContext, GameState } from '../GameContext'
 import { Actions } from './Actions'
+import { RollButton } from './Actions/RollButton'
 import { Mat } from './Mat'
 
 export const Game = () => {
@@ -45,7 +46,7 @@ export const Game = () => {
         <Mat />
       </div>
       <Actions />
-      <UserView />
+      <GameActionBar actions={<RollButton label="Roll dice" />} />
     </main>
   )
 }
