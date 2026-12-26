@@ -9,7 +9,9 @@ export const TableSwitcher = () => {
     ? '/blackjack'
     : pathname?.startsWith('/roulette')
       ? '/roulette'
-      : '/craps'
+      : pathname?.startsWith('/slots')
+        ? '/slots'
+        : '/craps'
 
   return (
     <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -23,6 +25,7 @@ export const TableSwitcher = () => {
         <option value="/blackjack">Black Jack</option>
         <option value="/craps">Craps</option>
         <option value="/roulette">Roulette</option>
+        <option value="/slots">Slots</option>
       </select>
     </label>
   )

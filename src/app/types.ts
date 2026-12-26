@@ -1,4 +1,4 @@
-export type GameName = 'blackjack' | 'craps' | 'roulette'
+export type GameName = 'blackjack' | 'craps' | 'roulette' | 'slots'
 
 export type GameLobbyTile = {
   game: GameName

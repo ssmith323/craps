@@ -2,13 +2,13 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import type { GameLobbyTile } from './types'
 
 import { Input } from './common/Input'
 import { useToast } from './common/ToastContext'
 import { CASINO_NAME } from './constants'
 import { useUserContext } from './craps/context/UserContext'
 import { LobbyTableCard } from './lobby/LobbyTableCard'
+import type { GameLobbyTile } from './types'
 
 const GAMES: GameLobbyTile[] = [
   {
@@ -31,6 +31,13 @@ const GAMES: GameLobbyTile[] = [
     status: 'European • single zero',
     actionLabel: 'Play Roulette',
     path: '/roulette',
+  },
+  {
+    game: 'slots',
+    title: 'SLOTS',
+    status: 'Classic 3 reel',
+    actionLabel: 'Play Slots',
+    path: '/slots',
   },
 ]
 
