@@ -117,6 +117,11 @@ Weighted reels can be represented by repeated symbol entries or by stop metadata
 weighted reel = ['cherry', 'bar', 'cherry', 'seven', ...]
 ```
 
+The implemented MVP reel tables use 32 weighted stops per reel: seven (1),
+bar (2), bell (2), cherry (1), and blank (26). This places cherry exposure
+at approximately 9.1% across a three-reel spin and substantially reduces
+full-match and cherry-count wins compared with the earlier, denser tables.
+
 The production RNG should be testable/injectable. Tests should not rely on random chance.
 
 ## Paytable

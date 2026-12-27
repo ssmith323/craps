@@ -2,8 +2,7 @@
 
 import { Button } from '@/app/common/Button'
 import { GameActionBar } from '@/app/common/GameActionBar'
-import TableSwitcher from '@/app/common/TableSwitcher'
-import { CASINO_NAME } from '@/app/constants'
+import { Header } from '@/app/common/Header'
 
 import { useRouletteContext } from '../context/RouletteContext'
 import { POCKETS } from '../pockets'
@@ -14,11 +13,7 @@ const red = (number: number) =>
   POCKETS.find((pocket) => pocket.number === number)?.color === 'red'
 
 const pocketStyle = (number: number) =>
-  number === 0
-    ? 'bg-green-600'
-    : red(number)
-      ? 'bg-red-600'
-      : 'bg-zinc-950'
+  number === 0 ? 'bg-green-600' : red(number) ? 'bg-red-600' : 'bg-zinc-950'
 
 type RouletteBetTargetProps = {
   betKey: string
@@ -76,8 +71,7 @@ export default function Table() {
     spin,
   } = useRouletteContext()
 
-  const betAmount = (key: string) =>
-    bets.find((bet) => bet.key === key)?.amount
+  const betAmount = (key: string) => bets.find((bet) => bet.key === key)?.amount
 
   const numberRows = [3, 2, 1].map((row) =>
     Array.from({ length: 12 }, (_, index) => row + index * 3),
@@ -85,17 +79,7 @@ export default function Table() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#09090b] pb-24 text-white">
-      <header className="flex items-start justify-between px-6 pt-5">
-        <div>
-          <div className="text-xl font-bold uppercase tracking-[.35em]">
-            {CASINO_NAME} Casino
-          </div>
-          <div className="mt-1 text-xs uppercase tracking-[.35em] text-red-300">
-            Roulette / Table 01
-          </div>
-        </div>
-        <TableSwitcher />
-      </header>
+      <Header tableName="Table 01" gameName="Roulette" />
 
       <section className="mx-auto mt-3 max-w-6xl">
         <div className="flex items-center justify-center gap-8">
@@ -188,9 +172,9 @@ export default function Table() {
                 key={`dozen-${dozen}`}
                 betKey={`dozen-${dozen}`}
                 label={`${dozen === 1 ? '1st' : dozen === 2 ? '2nd' : '3rd'} dozen`}
-                pockets={POCKETS.filter(
-                  (pocket) => pocket.dozen === dozen,
-                ).map((pocket) => pocket.number)}
+                pockets={POCKETS.filter((pocket) => pocket.dozen === dozen).map(
+                  (pocket) => pocket.number,
+                )}
                 payout={2}
                 amount={betAmount(`dozen-${dozen}`)}
                 gameState={gameState}
@@ -272,7 +256,8 @@ export default function Table() {
             ))}
           </div>
           <div className="text-sm text-zinc-400">
-            Selected chip <span className="font-bold text-white">${selectedChip}</span>
+            Selected chip{' '}
+            <span className="font-bold text-white">${selectedChip}</span>
           </div>
         </div>
       </section>
@@ -280,7 +265,10 @@ export default function Table() {
       <GameActionBar
         actions={
           <>
-            <Button onClick={clearBets} disabled={bets.length === 0 || gameState !== 'betting'}>
+            <Button
+              onClick={clearBets}
+              disabled={bets.length === 0 || gameState !== 'betting'}
+            >
               Clear bets
             </Button>
             <Button

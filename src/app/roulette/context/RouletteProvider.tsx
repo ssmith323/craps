@@ -83,7 +83,7 @@ export const RouletteProvider: FC<PropsWithChildren> = ({ children }) => {
           ? `${result} — winning bets returned $${returned}`
           : `${result} — no winning bets`,
       )
-      setGameState('result')
+      setGameState('betting')
     }, 900)
   }
 

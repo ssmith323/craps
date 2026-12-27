@@ -2,7 +2,7 @@
 
 import { Button } from '@/app/common/Button'
 import { GameActionBar } from '@/app/common/GameActionBar'
-import TableSwitcher from '@/app/common/TableSwitcher'
+import { TableSwitcher } from '@/app/common/TableSwitcher'
 import { CASINO_NAME } from '@/app/constants'
 
 import { useSlotContext } from '../context/SlotContext'
