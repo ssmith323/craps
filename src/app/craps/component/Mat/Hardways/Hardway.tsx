@@ -35,8 +35,14 @@ export const Hardway: FC<HardwayProps> = ({ hardway }) => {
 
   return (
     <Droppable id={`setHard${hardway}`}>
-      <div className="relative flex flex-col m-2 p-1 border border-white space-y-1 grow items-center">
-        <div className="text-lg p-4">{hardway}</div>
+      <div className="relative flex min-h-24 flex-col items-center justify-center rounded-xl border border-white/30 bg-zinc-950/25 px-2 py-3 shadow-[inset_0_0_14px_rgba(0,0,0,.18)]">
+        <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-red-200">
+          Hard
+        </div>
+        <div className="text-3xl font-black tabular-nums text-white drop-shadow">
+          {hardway}
+        </div>
+        <div className="mt-1 h-px w-8 bg-red-300/50" />
         <Chip bet={hardwayBet} removeBet={removeBet} />
       </div>
     </Droppable>

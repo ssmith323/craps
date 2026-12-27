@@ -5,8 +5,7 @@ import { useUserContext } from '@/app/craps/context/UserContext'
 
 import { ChipTray } from '../../../common/ChipTray'
 import { useCrapsContext } from '../../context/CrapsBetsContext'
-import { Dices } from '../Dice'
-import { ComeBets } from './ComeBets'
+import { Actions } from '../Actions'
 import { FieldBets } from './FieldBets'
 import { Hardways } from './Hardways'
 import { PassLine } from './PassLine'
@@ -39,27 +38,30 @@ export const Mat = () => {
 
   return (
     <DndContext onDragEnd={handleDrag}>
-      <div className="bg-green-900 border-2 p-4 rounded-xl relative">
-        <div className="grid grid-cols-3 grid-rows-4 gap-1">
-          <div className="col-span-2">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] border-4 border-zinc-900 bg-[#0b3027] p-3 shadow-[0_28px_80px_rgba(0,0,0,.65)] ring-1 ring-red-200/20">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-red-500/35 via-red-900/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/10" />
+
+        <div className="relative grid grid-cols-12 gap-2 p-2">
+          <section className="col-span-9">
             <Place />
-          </div>
-          <div className="col-span-2 col-start-1 row-start-2">
-            <FieldBets />
-          </div>
-          <div className="row-span-2 col-start-3 row-start-1">
+          </section>
+          <section className="col-span-3 row-span-3">
             <Hardways />
-          </div>
-          <div className="col-span-3 row-start-3">
-            <PassLine />
-          </div>
-          <div className="col-span-3 row-start-4">
+          </section>
+          <section className="col-span-9">
+            <FieldBets />
+          </section>
+          {/* <section className="col-span-9">
             <ComeBets />
-          </div>
+          </section> */}
+          <section className="col-span-12">
+            <PassLine />
+          </section>
         </div>
 
         <ChipTray />
-        <Dices />
+        <Actions />
       </div>
     </DndContext>
   )

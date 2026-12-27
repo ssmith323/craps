@@ -8,7 +8,6 @@ import { useCheckWinners } from '../context/useCheckWinners'
 import { useHistory } from '../context/useHistory'
 import { usePayout } from '../context/usePayout'
 import { GameContext, GameState } from '../GameContext'
-import { Actions } from './Actions'
 import { RollButton } from './Actions/RollButton'
 import { Mat } from './Mat'
 
@@ -48,7 +47,6 @@ export const Game = () => {
       <div className="col-span-3 p-4 pt-2">
         <Mat />
       </div>
-      <Actions />
       <GameActionBar actions={<RollButton label="Roll dice" />} />
     </main>
   )

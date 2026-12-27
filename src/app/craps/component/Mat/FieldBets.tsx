@@ -1,5 +1,3 @@
-import clsx from 'clsx'
-
 import { Chip } from '../../../common/Chip'
 import { Droppable } from '../../../common/DragAndDrop/Droppable'
 import { FIELD_BETS } from '../../bets'
@@ -19,26 +17,37 @@ export const FieldBets = () => {
 
   return (
     <Droppable id="setField">
-      <div className="relative flex flex-col items-center border border-white space-y-1">
-        <h3 className="text-bold">Field Bets</h3>
-        <div className="gap-4 flex">
+      <div className="relative min-h-32 overflow-hidden rounded-2xl border border-white/40 bg-zinc-950/20 px-4 py-3 shadow-[inset_0_0_24px_rgba(0,0,0,.25)]">
+        <div className="mb-2 flex items-start justify-between">
+          <div>
+            <h3 className="text-sm font-bold tracking-[0.35em] text-white">
+              FIELD
+            </h3>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-red-200">
+              2 &amp; 12 pay 2:1
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-7 gap-1">
           {FIELD_BETS.map((num) => (
             <div
-              className={clsx(
-                'w-8 h-8 align-middle text-center',
-                num === 2 || num === 12
-                  ? 'mt-4 border border-white rounded-full'
-                  : '',
-              )}
               key={num}
+              className={[
+                'flex h-16 items-center justify-center rounded-lg border text-xl font-black tabular-nums',
+                num === 2 || num === 12
+                  ? 'border-red-300/80 bg-red-600/35 text-white shadow-[inset_0_0_14px_rgba(254,202,202,.12)]'
+                  : 'border-white/25 bg-zinc-950/25 text-zinc-100',
+              ].join(' ')}
             >
-              {num}
+              <span className="drop-shadow">{num}</span>
             </div>
           ))}
         </div>
-        <p>2 and 12 pay 2:1</p>
 
-        <Chip bet={field} removeBet={removeBet} />
+        <div className="absolute right-3 top-3">
+          <Chip bet={field} removeBet={removeBet} />
+        </div>
       </div>
     </Droppable>
   )

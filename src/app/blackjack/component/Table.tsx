@@ -104,8 +104,8 @@ export const Table = () => {
 
           <Droppable id="bet">
             <div className="absolute bottom-24 right-[12%] flex h-28 w-28 items-center justify-center rounded-full border-4 border-red-100/70 bg-zinc-950 shadow-xl">
-              <div className="relative border border-white h-4 w-full">
-                <Chip bet={bet ?? 0} removeBet={removeBet} />
+              <div className="relative h-4 w-full">
+                {(bet ?? 0) > 0 && <Chip bet={bet} removeBet={removeBet} />}
               </div>
               <span className="pointer-events-none absolute -bottom-7 text-[10px] font-semibold uppercase tracking-[.35em] text-red-100">
                 Bet
