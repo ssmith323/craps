@@ -1,64 +1,18 @@
 'use client'
 
+import { FC } from 'react'
+
 import { Button } from '@/app/common/Button'
 import { GameActionBar } from '@/app/common/GameActionBar'
 import { Header } from '@/app/common/Header'
 
 import { useRouletteContext } from '../context/RouletteContext'
-import { POCKETS } from '../pockets'
+import { POCKETS, pocketStyle } from '../pockets'
+import { RouletteBetTarget } from './RouletteBetTarget'
 
 const CHIPS = [1, 5, 25, 100, 500]
 
-const red = (number: number) =>
-  POCKETS.find((pocket) => pocket.number === number)?.color === 'red'
-
-const pocketStyle = (number: number) =>
-  number === 0 ? 'bg-green-600' : red(number) ? 'bg-red-600' : 'bg-zinc-950'
-
-type RouletteBetTargetProps = {
-  betKey: string
-  label: string
-  pockets: number[]
-  payout: number
-  className: string
-  amount?: number
-  gameState: string
-  placeBet: (
-    key: string,
-    label: string,
-    pockets: number[],
-    payout: number,
-  ) => void
-  children: React.ReactNode
-}
-
-const RouletteBetTarget = ({
-  betKey,
-  label,
-  pockets,
-  payout,
-  className,
-  amount,
-  gameState,
-  placeBet,
-  children,
-}: RouletteBetTargetProps) => (
-  <button
-    aria-label={`${label}${amount ? `, $${amount} bet` : ''}`}
-    disabled={gameState !== 'betting'}
-    onClick={() => placeBet(betKey, label, pockets, payout)}
-    className={`relative border border-white/35 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
-  >
-    {children}
-    {amount ? (
-      <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-red-600 text-[10px] text-white shadow">
-        {amount}
-      </span>
-    ) : null}
-  </button>
-)
-
-export default function Table() {
+export const Table: FC = () => {
   const {
     bets,
     selectedChip,
@@ -104,7 +58,7 @@ export default function Table() {
             <div className="mt-2 flex min-h-9 flex-wrap gap-1">
               {history.map((number, index) => (
                 <span
-                  key={`${number}-${index}`}
+                  key={index}
                   className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${pocketStyle(number)}`}
                 >
                   {number}
@@ -129,10 +83,10 @@ export default function Table() {
               0
             </RouletteBetTarget>
 
-            {numberRows.map((row, rowIndex) =>
+            {numberRows.map((row) =>
               row.map((number) => (
                 <RouletteBetTarget
-                  key={`${rowIndex}-${number}`}
+                  key={number}
                   betKey={`straight-${number}`}
                   label={`Straight ${number}`}
                   pockets={[number]}
